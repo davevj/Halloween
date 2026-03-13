@@ -1,169 +1,1286 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Halloween!</title>
-    <style>
-        body { 
-            font-family: Arial, sans-serif; 
-            text-align: center; 
-            padding: 20px; 
-            background-color: #222; 
-            color: #ffcc00; 
-        }
-        h1 {
-            font-size: 2.5em;
-            color: #ff6347;
-            text-shadow: 2px 2px 4px rgba(255, 99, 71, 0.5);
-        }
-        p {
-            font-size: 1.2em;
-            color: #ffcc00;
-        }
-        .message-container {
-            margin-bottom: 30px;
-        }
-        .info {
-            margin: 10px 0;
-            font-size: 1em;
-            text-align: left;
-            max-width: 600px;
-            margin: 10px auto;
-            padding: 10px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 5px;
-        }
-        .info-label { 
-            font-weight: bold; 
-            color: #ffffff; 
-            display: inline-block;
-            width: 200px;
-        }
-        #countdown {
-            font-size: 3em;
-            color: #ff6347;
-            margin: 10px 0 30px 0;
-            font-weight: bold;
-            text-shadow: 2px 2px 4px rgba(255, 99, 71, 0.5);
-        }
-        .blink {
-            animation: blink 1s infinite;
-        }
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>MythSmasher – Lung Cancer Screening Awareness</title>
+  <meta name="description" content="Smash 6 myths about lung cancer screening. Learn if you qualify for life-saving low-dose CT screening.">
+  <style>
+    :root {
+      --teal: #00897B;
+      --teal-dark: #00695C;
+      --teal-light: #E0F2F1;
+      --coral: #E64A19;
+      --coral-light: #FFEBEE;
+      --gold: #F9A825;
+      --gold-light: #FFF8E1;
+      --green: #2E7D32;
+      --green-light: #E8F5E9;
+      --amber: #E65100;
+      --amber-light: #FFF3E0;
+      --blue: #1565C0;
+      --blue-light: #E3F2FD;
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --text: #212121;
+      --muted: #757575;
+      --border: #E0E0E0;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    #app {
+      max-width: 420px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      background: var(--bg);
+    }
+    /* Screen system */
+    .screen {
+      display: none;
+      padding: 28px 20px 40px;
+      min-height: 100vh;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .screen.active {
+      display: flex;
+      animation: slideIn 0.22s ease-out;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(28px); opacity: 0; }
+      to   { transform: translateX(0);   opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(14px); opacity: 0; }
+      to   { transform: translateY(0);   opacity: 1; }
+    }
+    @keyframes pop {
+      0%   { transform: scale(0.9); opacity: 0; }
+      60%  { transform: scale(1.05); }
+      100% { transform: scale(1);   opacity: 1; }
+    }
+    /* Utility */
+    .hidden { display: none !important; }
+    .section-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+    /* Buttons */
+    .btn-primary {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 18px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-ghost {
+      background: transparent;
+      border: 2px solid var(--border);
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      width: 100%;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* ── SCREEN 1: LANDING ── */
+    .landing-badge {
+      display: inline-block;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      align-self: flex-start;
+    }
+    .app-title {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .app-title .accent { color: var(--teal); }
+    .app-tagline {
+      font-size: 1.15rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .stat-pill {
+      background: var(--gold-light);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #5D4037;
+      font-weight: 500;
+    }
+    .landing-spacer { flex: 1; }
+    .landing-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* ── SCREEN 2: CHARACTER ── */
+    .screen-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .screen-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .character-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .character-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .character-card:hover {
+      border-color: var(--teal);
+      box-shadow: 0 4px 14px rgba(0,137,123,0.14);
+    }
+    .avatar-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .avatar-wrap svg { width: 100%; height: 100%; display: block; }
+    .char-info { flex: 1; min-width: 0; }
+    .char-name { font-size: 1rem; font-weight: 800; color: var(--text); }
+    .char-context { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-bottom: 2px; }
+    .char-tagline { font-size: 0.82rem; color: var(--muted); font-style: italic; }
+    .btn-character {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .btn-character:hover { background: var(--teal-dark); }
+
+    /* ── SCREEN 3: QUIZ ── */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar-corner {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+    }
+    .avatar-corner svg { width: 100%; height: 100%; display: block; }
+    .quiz-meta { flex: 1; }
+    .progress-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 3px;
+      transition: width 0.35s ease;
+    }
+    .progress-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .streak-badge {
+      background: var(--gold);
+      color: #fff;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .streak-badge.zero { background: var(--border); color: var(--muted); }
+    .myth-card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+    }
+    .myth-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .myth-statement {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+    .tf-buttons {
+      display: flex;
+      gap: 12px;
+    }
+    .btn-tf {
+      flex: 1;
+      padding: 18px 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s;
+      letter-spacing: 0.04em;
+    }
+    .btn-tf:hover:not(:disabled) { border-color: var(--teal); color: var(--teal); }
+    .btn-tf.correct { background: var(--green-light); border-color: var(--green); color: var(--green); }
+    .btn-tf.incorrect { background: var(--coral-light); border-color: var(--coral); color: var(--coral); }
+    .btn-tf:disabled { cursor: default; }
+    .feedback-panel {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 22px 20px;
+      border-top: 4px solid var(--teal);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      animation: slideUp 0.2s ease-out;
+    }
+    .feedback-panel.correct-panel { border-top-color: var(--green); }
+    .feedback-panel.incorrect-panel { border-top-color: var(--coral); }
+    .feedback-icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .feedback-verdict {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .feedback-explanation {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    /* ── SCREEN 4: ELIGIBILITY ── */
+    .form-group { display: flex; flex-direction: column; gap: 10px; }
+    .form-group label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .option-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-option {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-option:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-option.selected { background: var(--teal-light); border-color: var(--teal); color: var(--teal-dark); }
+    .elig-result {
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      animation: slideUp 0.2s ease-out;
+    }
+    .elig-result.qualifies { background: var(--green-light); border-left: 4px solid var(--green); }
+    .elig-result.borderline { background: var(--amber-light); border-left: 4px solid var(--amber); }
+    .elig-result.no-qualify { background: var(--blue-light); border-left: 4px solid var(--blue); }
+    .elig-result strong { display: block; font-size: 1rem; margin-bottom: 6px; }
+    .elig-skip-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: -10px;
+    }
+
+    /* ── SCREEN 5: ACTION ── */
+    .action-headline-block {
+      background: var(--teal);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar-mini {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 3px solid rgba(255,255,255,0.5);
+    }
+    .avatar-mini svg { width: 100%; height: 100%; display: block; }
+    .action-headline-text { font-size: 0.95rem; font-weight: 700; line-height: 1.4; }
+    .pathway-section h3, .script-section h3, .resources-section h3, .hotline-section h3, .followup-section h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .pathway-steps { display: flex; flex-direction: column; }
+    .pathway-step {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .pathway-step:last-child { border-bottom: none; }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-text { font-size: 0.88rem; line-height: 1.45; color: var(--text); }
+    .step-text strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .script-box {
+      background: #F5F5F5;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.87rem;
+      line-height: 1.6;
+      color: var(--text);
+      border-left: 4px solid var(--teal);
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+    .btn-copy {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+      width: 100%;
+    }
+    .btn-copy:hover { background: #B2DFDB; }
+    .copy-confirm {
+      font-size: 0.82rem;
+      color: var(--green);
+      font-weight: 600;
+      text-align: center;
+      margin-top: 6px;
+      animation: pop 0.25s ease-out;
+    }
+    .resource-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .resource-item:last-child { border-bottom: none; }
+    .resource-name { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    .resource-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .resource-link {
+      font-size: 0.8rem;
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .resource-link:hover { text-decoration: underline; }
+    .hotline-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--teal);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.15s;
+    }
+    .hotline-card:hover { background: var(--teal-dark); }
+    .hotline-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .followup-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-followup {
+      flex: 1;
+      min-width: 80px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-followup:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-followup.selected { background: var(--teal-light); border-color: var(--teal); color: var(--teal-dark); }
+    .followup-response {
+      background: var(--green-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 10px;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    /* ── SCREEN 6: SCORE ── */
+    .score-hero { text-align: center; padding: 24px 0 8px; }
+    .score-avatar-wrap {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 16px;
+      box-shadow: 0 4px 20px rgba(0,137,123,0.25);
+      animation: pop 0.35s ease-out;
+    }
+    .score-avatar-wrap svg { width: 100%; height: 100%; display: block; }
+    .score-number {
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: var(--teal);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .score-denom { font-size: 2rem; color: var(--muted); font-weight: 700; }
+    .score-label {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 8px 0 4px;
+    }
+    .score-msg { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+    .share-section { display: flex; flex-direction: column; gap: 12px; }
+    .share-title { font-size: 1.1rem; font-weight: 800; color: var(--text); }
+    .share-tagline { font-size: 0.88rem; color: var(--muted); }
+    .share-buttons { display: flex; gap: 10px; }
+    .btn-share-sms {
+      flex: 1;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-share-sms:hover { background: #0D47A1; }
+    .btn-share-copy {
+      flex: 1;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-share-copy:hover { border-color: var(--teal); color: var(--teal); }
+    .share-copy-confirm {
+      font-size: 0.82rem;
+      color: var(--green);
+      font-weight: 600;
+      text-align: center;
+      animation: pop 0.25s ease-out;
+    }
+  </style>
 </head>
 <body>
-    <h1>🎃 Happy Halloween! 🎃</h1>
-    <div class="message-container">
-        <p>Thanks for scanning a random QR code. Here's your device info.</p>
-        <p>You wish you were phished or scammed, but it's worse!</p>
-        <div id="countdown"></div>
+<div id="app">
+
+  <!-- SCREEN 1: LANDING -->
+  <div id="screen-landing" class="screen active">
+    <div class="landing-badge">Lung Cancer Awareness</div>
+    <div>
+      <h1 class="app-title">Myth<span class="accent">Smasher</span></h1>
+      <p class="app-tagline">Smash 6 myths. Learn if you qualify for life-saving screening.</p>
     </div>
-    <div id="info"></div>
-    <script>
-        // Enhanced browser detection
-        function getBrowserInfo() {
-            const ua = navigator.userAgent;
-            let browserName = "Unknown";
-            let fullVersion = "Unknown";
-            let temp;
-            if ((temp = ua.match(/(opera|chrome|safari|firefox|msie|trident(?=\/))\/?\s*(\d+)/i)) != null) {
-                browserName = temp[1];
-                if (browserName === "trident") {
-                    temp = /\brv[ :]+(\d+)/g.exec(ua) || [];
-                    browserName = "IE";
-                    fullVersion = temp[1] || "";
-                } else {
-                    fullVersion = temp[2];
-                }
-            }
-            return `${browserName} ${fullVersion}`;
-        }
+    <div class="stat-pill">
+      &#x1F3AB; Lung cancer kills more Americans than colorectal, breast, and prostate cancers combined — yet most cases can be caught early with screening.
+    </div>
+    <div class="landing-spacer"></div>
+    <div>
+      <button class="btn-primary" id="btn-start">Choose Your Character &#x2192;</button>
+      <p class="landing-note">Takes 3 minutes &middot; No personal data collected</p>
+    </div>
+  </div>
 
-        // Get more detailed device info
-        function getDeviceInfo() {
-            const deviceInfo = {
-                userAgent: navigator.userAgent,
-                platform: navigator.platform,
-                language: navigator.language,
-                cookiesEnabled: navigator.cookieEnabled,
-                doNotTrack: navigator.doNotTrack,
-                onLine: navigator.onLine,
-                connectionType: navigator.connection ? navigator.connection.effectiveType : 'Unknown',
-                screenResolution: `${window.screen.width}x${window.screen.height}`,
-                colorDepth: `${window.screen.colorDepth}-bit`,
-                pixelRatio: window.devicePixelRatio,
-                timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-                prefersDarkMode: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches,
-                touchDevice: ('ontouchstart' in window) || (navigator.maxTouchPoints > 0),
-                memoryInfo: navigator.deviceMemory ? `${navigator.deviceMemory} GB` : 'Unknown',
-                cores: navigator.hardwareConcurrency || 'Unknown'
-            };
-            return deviceInfo;
-        }
+  <!-- SCREEN 2: CHARACTER SELECTION -->
+  <div id="screen-character" class="screen">
+    <div>
+      <h2 class="screen-title">Who are you playing as?</h2>
+      <p class="screen-subtitle">Pick the voice that feels like yours.</p>
+    </div>
+    <div class="character-grid" id="character-grid"></div>
+  </div>
 
-        // Display enhanced information
-        function displayInfo(ipData) {
-            const deviceInfo = getDeviceInfo();
-            const infoDiv = document.getElementById("info");
-            const info = `
-                <div class="info"><span class="info-label">Browser:</span> ${getBrowserInfo()}</div>
-                <div class="info"><span class="info-label">Operating System:</span> ${deviceInfo.platform}</div>
-                <div class="info"><span class="info-label">Screen Resolution:</span> ${deviceInfo.screenResolution}</div>
-                <div class="info"><span class="info-label">Color Depth:</span> ${deviceInfo.colorDepth}</div>
-                <div class="info"><span class="info-label">Pixel Ratio:</span> ${deviceInfo.pixelRatio}</div>
-                <div class="info"><span class="info-label">Language:</span> ${deviceInfo.language}</div>
-                <div class="info"><span class="info-label">Time Zone:</span> ${deviceInfo.timeZone}</div>
-                <div class="info"><span class="info-label">Dark Mode:</span> ${deviceInfo.prefersDarkMode ? 'Enabled' : 'Disabled'}</div>
-                <div class="info"><span class="info-label">Touch Device:</span> ${deviceInfo.touchDevice ? 'Yes' : 'No'}</div>
-                <div class="info"><span class="info-label">CPU Cores:</span> ${deviceInfo.cores}</div>
-                <div class="info"><span class="info-label">Memory:</span> ${deviceInfo.memoryInfo}</div>
-                <div class="info"><span class="info-label">Online Status:</span> ${deviceInfo.onLine ? 'Online' : 'Offline'}</div>
-                <div class="info"><span class="info-label">Network Type:</span> ${deviceInfo.connectionType}</div>
-                <div class="info"><span class="info-label">Cookies Enabled:</span> ${deviceInfo.cookiesEnabled ? 'Yes' : 'No'}</div>
-                <div class="info"><span class="info-label">Do Not Track:</span> ${deviceInfo.doNotTrack ? 'Enabled' : 'Disabled'}</div>
-                <div class="info"><span class="info-label">IP Address:</span> ${ipData.ip || 'Unknown'}</div>
-                <div class="info"><span class="info-label">Location:</span> ${ipData.city || 'Unknown'}, ${ipData.region || 'Unknown'}, ${ipData.country || 'Unknown'}</div>
-            `;
-            infoDiv.innerHTML = info;
-        }
+  <!-- SCREEN 3: MYTH QUIZ -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <div class="avatar-corner" id="quiz-avatar"></div>
+      <div class="quiz-meta">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-label" id="progress-label">Question 1 of 6</div>
+      </div>
+      <div class="streak-badge zero" id="streak-badge">0 streak</div>
+    </div>
+    <div class="myth-card">
+      <div class="myth-number" id="myth-number">Myth #1</div>
+      <div class="myth-statement" id="myth-statement"></div>
+      <div class="tf-buttons">
+        <button class="btn-tf" id="btn-true">TRUE</button>
+        <button class="btn-tf" id="btn-false">FALSE</button>
+      </div>
+    </div>
+    <div class="feedback-panel hidden" id="feedback-panel">
+      <div class="feedback-icon" id="feedback-icon"></div>
+      <div class="feedback-verdict" id="feedback-verdict"></div>
+      <div class="feedback-explanation" id="feedback-explanation"></div>
+      <button class="btn-primary" id="btn-next">Next &#x2192;</button>
+    </div>
+  </div>
 
-        // Countdown and redirect
-        function startCountdown() {
-            let count = 5;
-            const countdownElement = document.getElementById('countdown');
-            
-            const countInterval = setInterval(() => {
-                countdownElement.textContent = count;
-                countdownElement.classList.add('blink');
-                
-                if (count === 0) {
-                    clearInterval(countInterval);
-                    window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
-                }
-                count--;
-            }, 1000);
-        }
+  <!-- SCREEN 4: ELIGIBILITY CHECK -->
+  <div id="screen-eligibility" class="screen">
+    <div>
+      <h2 class="screen-title">Do YOU qualify for screening?</h2>
+      <p class="screen-subtitle">Based on USPSTF guidelines. Your answers stay on your device.</p>
+    </div>
+    <div class="section-card" style="display:flex;flex-direction:column;gap:18px;">
+      <div class="form-group">
+        <label>How old are you?</label>
+        <div class="option-buttons" id="age-buttons">
+          <button class="btn-option" data-field="age" data-val="under50">Under 50</button>
+          <button class="btn-option" data-field="age" data-val="50-80">50&#x2013;80</button>
+          <button class="btn-option" data-field="age" data-val="over80">Over 80</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Have you smoked at least 20 pack-years?<br><span style="font-weight:400;font-size:0.8rem;color:var(--muted);">(1 pack-year = 1 pack/day for 1 year)</span></label>
+        <div class="option-buttons" id="pack-buttons">
+          <button class="btn-option" data-field="pack" data-val="yes">Yes</button>
+          <button class="btn-option" data-field="pack" data-val="no">No / Not sure</button>
+        </div>
+      </div>
+      <div class="form-group hidden" id="quit-group">
+        <label>Did you quit within the last 15 years?</label>
+        <div class="option-buttons" id="quit-buttons">
+          <button class="btn-option" data-field="quit" data-val="yes">Yes / Still smoking</button>
+          <button class="btn-option" data-field="quit" data-val="no">Quit &gt;15 years ago</button>
+        </div>
+      </div>
+      <div class="elig-result hidden" id="elig-result"></div>
+    </div>
+    <button class="btn-primary hidden" id="btn-elig-continue">See Your Action Plan &#x2192;</button>
+    <button class="btn-ghost" id="btn-elig-skip">Skip &mdash; just show me the resources</button>
+    <p class="elig-skip-note">You can skip this step. Resources are useful for everyone.</p>
+  </div>
 
-        // Fetch IP data and start the process
-        async function init() {
-            try {
-                const response = await fetch('https://ipapi.co/json/');
-                const data = await response.json();
-                displayInfo(data);
-            } catch (error) {
-                console.error('Failed to fetch IP data:', error);
-                displayInfo({ ip: "Unavailable", city: "Unknown", region: "Unknown", country: "Unknown" });
-            }
-            // Start countdown after displaying info
-            setTimeout(startCountdown, 1000);
-        }
+  <!-- SCREEN 5: ACTION -->
+  <div id="screen-action" class="screen">
+    <div class="action-headline-block">
+      <div class="avatar-mini" id="action-avatar"></div>
+      <div class="action-headline-text" id="action-headline">Your Screening Action Plan</div>
+    </div>
 
-        // Initialize everything
-        init();
-    </script>
+    <!-- Downstream pathway -->
+    <div class="section-card">
+      <div class="pathway-section">
+        <h3>Your Screening Pathway</h3>
+        <div class="pathway-steps">
+          <div class="pathway-step">
+            <div class="step-num">1</div>
+            <div class="step-text"><strong>Talk to your doctor</strong>Use the conversation script below to start the discussion about your screening eligibility.</div>
+          </div>
+          <div class="pathway-step">
+            <div class="step-num">2</div>
+            <div class="step-text"><strong>Shared decision-making visit</strong>A covered annual appointment to weigh the benefits, risks, and your personal history together with your doctor.</div>
+          </div>
+          <div class="pathway-step">
+            <div class="step-num">3</div>
+            <div class="step-text"><strong>Low-dose CT scan (LDCT)</strong>Quick, painless, and covered by Medicare and most insurance plans with no copay for eligible individuals.</div>
+          </div>
+          <div class="pathway-step">
+            <div class="step-num">4</div>
+            <div class="step-text"><strong>Results and follow-up</strong>Most scans are normal. If something needs follow-up, you and your doctor decide next steps together.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clinician script -->
+    <div class="section-card">
+      <div class="script-section">
+        <h3>Talk to Your Doctor</h3>
+        <div class="script-box" id="script-box"></div>
+        <button class="btn-copy" id="btn-copy-script">&#x1F4CB; Copy Script</button>
+        <div class="copy-confirm hidden" id="copy-confirm">Copied to clipboard!</div>
+      </div>
+    </div>
+
+    <!-- Local resources -->
+    <div class="section-card">
+      <div class="resources-section">
+        <h3>Local Resources</h3>
+        <div id="resources-list"></div>
+      </div>
+    </div>
+
+    <!-- Hotline -->
+    <div class="hotline-section">
+      <a href="tel:18003182966" class="hotline-card" id="btn-hotline">
+        <span class="hotline-icon">&#x1F4DE;</span>
+        <div>
+          <div style="font-size:0.8rem;opacity:0.85;font-weight:600;">ALCSI Hotline</div>
+          <div>1-800-318-2966</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Follow-up verification -->
+    <div class="section-card">
+      <div class="followup-section">
+        <h3>Did this help?</h3>
+        <p style="font-size:0.9rem;color:var(--text);font-weight:600;margin-bottom:12px;">Did this help you start a screening conversation?</p>
+        <div class="followup-buttons">
+          <button class="btn-followup" data-val="yes" id="fu-yes">&#x2705; Yes, I did!</button>
+          <button class="btn-followup" data-val="notyet" id="fu-notyet">&#x1F550; Not yet</button>
+          <button class="btn-followup" data-val="shared" id="fu-shared">&#x1F4E4; I shared it</button>
+        </div>
+        <div class="followup-response hidden" id="followup-response"></div>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="btn-action-done">See My Score &#x2192;</button>
+  </div>
+
+  <!-- SCREEN 6: SCORE / SHARE -->
+  <div id="screen-score" class="screen">
+    <div class="score-hero">
+      <div class="score-avatar-wrap" id="score-avatar"></div>
+      <div>
+        <span class="score-number" id="score-number">0</span><span class="score-denom">/6</span>
+      </div>
+      <div class="score-label" id="score-label"></div>
+      <div class="score-msg" id="score-msg"></div>
+    </div>
+    <div class="section-card share-section">
+      <div class="share-title">Challenge 5 others</div>
+      <div class="share-tagline">Most people get 3 or fewer. Can your friends beat your score?</div>
+      <div class="share-buttons">
+        <button class="btn-share-sms" id="btn-share-sms">&#x1F4AC; Text 5 People</button>
+        <button class="btn-share-copy" id="btn-share-copy">&#x1F517; Copy Link</button>
+      </div>
+      <div class="share-copy-confirm hidden" id="share-copy-confirm">Link copied!</div>
+    </div>
+    <button class="btn-ghost" id="btn-restart">&#x21A9; Play Again</button>
+  </div>
+
+</div>
+
+<script>
+// ── CONSTANTS ────────────────────────────────────────────────────────────────
+
+var MYTHS = [
+  {
+    id: 1,
+    statement: "Only current smokers need lung cancer screening.",
+    answer: false,
+    verdictIfTrue:  "Actually \u2014 that\u2019s a myth.",
+    verdictIfFalse: "Correct! That\u2019s a myth.",
+    explanation: "Former smokers who quit within the last 15 years AND have a 20+ pack-year history also qualify under USPSTF 2021 guidelines. Quitting reduces your risk, but the history still matters."
+  },
+  {
+    id: 2,
+    statement: "Lung cancer rarely causes symptoms until it is already advanced.",
+    answer: true,
+    verdictIfTrue:  "Correct! That\u2019s the reality.",
+    verdictIfFalse: "Actually \u2014 this one is TRUE.",
+    explanation: "About 70% of lung cancers are diagnosed at a late stage because early lung cancer causes few or no symptoms. Annual low-dose CT screening finds cancer early \u2014 when it\u2019s most treatable."
+  },
+  {
+    id: 3,
+    statement: "Low-dose CT screening exposes you to dangerous levels of radiation.",
+    answer: false,
+    verdictIfTrue:  "Actually \u2014 that\u2019s a myth.",
+    verdictIfFalse: "Correct! That\u2019s a myth.",
+    explanation: "An LDCT scan uses about 1.5 mSv \u2014 roughly equal to 6 months of normal background radiation from the environment. That\u2019s far less than a standard CT (about 7 mSv). For high-risk individuals, the benefit of early detection far outweighs this small exposure."
+  },
+  {
+    id: 4,
+    statement: "Quitting smoking means you no longer need lung cancer screening.",
+    answer: false,
+    verdictIfTrue:  "Actually \u2014 that\u2019s a myth.",
+    verdictIfFalse: "Correct! That\u2019s a myth.",
+    explanation: "Quitting is one of the best things you can do for your health. But if you quit within the last 15 years, are 50\u201380 years old, and have a 20+ pack-year history, you still qualify \u2014 and benefit from \u2014 annual LDCT screening."
+  },
+  {
+    id: 5,
+    statement: "Lung cancer is the #1 cancer killer for both men and women in the US.",
+    answer: true,
+    verdictIfTrue:  "Correct! It really is.",
+    verdictIfFalse: "Actually \u2014 this one is TRUE.",
+    explanation: "Lung cancer kills more Americans than colorectal, breast, and prostate cancers combined. And yet it has one of the lowest screening rates of any cancer with an approved test."
+  },
+  {
+    id: 6,
+    statement: "People who have never smoked cannot get lung cancer.",
+    answer: false,
+    verdictIfTrue:  "Actually \u2014 that\u2019s a myth.",
+    verdictIfFalse: "Correct! That\u2019s a myth.",
+    explanation: "About 20% of people who die from lung cancer in the US have never smoked. Risk factors include radon gas (the #2 cause), secondhand smoke, air pollution, asbestos, and genetic predisposition."
+  }
+];
+
+function makeSVG(skinTone, hairColor, accentColor, hairStyle) {
+  var hairPaths = {
+    long: '<path d="M16 34 Q16 16 32 14 Q48 16 48 34 Q46 20 32 18 Q18 20 16 34Z" fill="' + hairColor + '"/>' +
+          '<path d="M16 34 Q14 44 16 52 L20 52 Q18 44 18 36Z" fill="' + hairColor + '"/>' +
+          '<path d="M48 34 Q50 44 48 52 L44 52 Q46 44 46 36Z" fill="' + hairColor + '"/>',
+    short: '<path d="M16 34 Q16 18 32 16 Q48 18 48 34 Q46 22 32 20 Q18 22 16 34Z" fill="' + hairColor + '"/>',
+    cap:   '<path d="M14 32 Q14 14 32 12 Q50 14 50 32 Q48 20 32 18 Q16 20 14 32Z" fill="' + hairColor + '"/>' +
+           '<rect x="14" y="30" width="36" height="5" rx="2" fill="' + hairColor + '"/>',
+    hijab: '<path d="M16 34 Q16 14 32 12 Q48 14 48 34 Q46 20 32 18 Q18 20 16 34Z" fill="' + hairColor + '"/>' +
+           '<path d="M14 34 Q12 42 14 54 Q22 58 32 58 Q42 58 50 54 Q52 42 50 34Z" fill="' + hairColor + '" opacity="0.9"/>',
+    shortbeard: '<path d="M16 32 Q16 18 32 16 Q48 18 48 32 Q46 22 32 20 Q18 22 16 32Z" fill="' + hairColor + '"/>' +
+                '<ellipse cx="32" cy="46" rx="10" ry="5" fill="' + hairColor + '" opacity="0.5"/>'
+  };
+  var hp = hairPaths[hairStyle] || hairPaths.short;
+  return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
+    '<circle cx="32" cy="32" r="32" fill="' + accentColor + '22"/>' +
+    '<rect x="26" y="44" width="12" height="10" rx="4" fill="' + skinTone + '"/>' +
+    '<circle cx="32" cy="36" r="16" fill="' + skinTone + '"/>' +
+    hp +
+    '<circle cx="27" cy="34" r="2.2" fill="#212121"/>' +
+    '<circle cx="37" cy="34" r="2.2" fill="#212121"/>' +
+    '<circle cx="27.8" cy="33.2" r="0.7" fill="#fff"/>' +
+    '<circle cx="37.8" cy="33.2" r="0.7" fill="#fff"/>' +
+    '<path d="M27 41 Q32 45 37 41" stroke="#5D4037" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M20 54 Q26 50 32 52 Q38 50 44 54" fill="' + accentColor + '"/>' +
+    '</svg>';
+}
+
+var CHARACTERS = [
+  { id: 'ava',    name: 'Ava',    context: 'Never-smoker',           tagline: '\u201cI protect what matters\u201d',                             skinTone: '#D4956A', hairColor: '#3D2314', accentColor: '#00897B', hairStyle: 'long' },
+  { id: 'marco',  name: 'Marco',  context: 'Former smoker',           tagline: '\u201cI made the hard choice once. I can do it again.\u201d',    skinTone: '#C8956C', hairColor: '#4A3728', accentColor: '#5D4037', hairStyle: 'short' },
+  { id: 'deshawn',name: 'DeShawn',context: 'Current smoker',          tagline: '\u201cNo judgment. Just answers.\u201d',                         skinTone: '#7B5240', hairColor: '#1A1A1A', accentColor: '#1565C0', hairStyle: 'cap' },
+  { id: 'leila',  name: 'Leila',  context: 'Lives with a smoker',     tagline: '\u201cI look out for my people\u201d',                           skinTone: '#C49A6C', hairColor: '#1A0A00', accentColor: '#6A1B9A', hairStyle: 'hijab' },
+  { id: 'ravi',   name: 'Ravi',   context: 'Pollution / work exposure',tagline: '\u201cI face what\u2019s real\u201d',                            skinTone: '#A0714A', hairColor: '#2C1810', accentColor: '#E65100', hairStyle: 'shortbeard' }
+];
+
+var SCRIPTS = {
+  qualifies:  '\u201cDoctor, I\u2019ve learned about lung cancer screening and I believe I may meet the USPSTF criteria \u2014 I\u2019m in the 50\u201380 age range, I\u2019ve smoked about 20 or more pack-years, and I currently smoke [or: quit within the last 15 years]. Can we talk about whether an annual low-dose CT scan is right for me? I understand it may be fully covered with no copay.\u201d',
+  borderline: '\u201cDoctor, I quit smoking more than 15 years ago and I used to smoke about 20+ pack-years. I know I may not meet the current screening criteria, but I\u2019d like to discuss my lung cancer risk and whether any monitoring or risk-reduction steps make sense for me.\u201d',
+  general:    '\u201cDoctor, I recently learned more about lung cancer screening. Even though I may not qualify for standard LDCT screening right now, I\u2019ve had [secondhand smoke exposure / worked around dust or chemicals / a family history of lung cancer]. Can we talk about my personal lung cancer risk?\u201d'
+};
+
+var CITY_RESOURCES = {
+  seattle: [
+    { name: 'UW Medical Center \u2013 Lung Nodule Clinic',    url: 'https://www.uwmedicine.org',    phone: null },
+    { name: 'Fred Hutchinson Cancer Center',                   url: 'https://www.fredhutch.org',     phone: '206-667-5000' },
+    { name: 'Seattle Cancer Care Alliance',                    url: 'https://www.seattlecca.org',    phone: null }
+  ],
+  ca: [
+    { name: 'UCSF Lung Cancer Screening Program',             url: 'https://www.ucsfhealth.org',    phone: null },
+    { name: 'UCLA Health \u2013 Lung Cancer Screening',       url: 'https://www.uclahealth.org',    phone: null },
+    { name: 'NCI Cancer Information Service',                 url: 'https://www.cancer.gov',        phone: '1-800-422-6237' }
+  ],
+  chennai: [
+    { name: 'Apollo Hospitals Chennai \u2013 Oncology',       url: 'https://www.apollohospitals.com', phone: '+91-44-2829-3333' },
+    { name: 'Cancer Institute (WIA) Adyar',                   url: 'https://www.cancerinstitutewia.in', phone: '+91-44-2235-0241' },
+    { name: 'Lifeline Foundation Lung Health',                url: null,                            phone: '+91-98402-77777' }
+  ],
+  'default': [
+    { name: 'National Cancer Institute',                      url: 'https://www.cancer.gov',        phone: '1-800-422-6237' },
+    { name: 'LungCAN \u2013 Lung Cancer Action Network',      url: 'https://www.lungcan.org',       phone: null },
+    { name: 'American Lung Association \u2013 Screening',     url: 'https://www.lung.org/lung-health-diseases/lung-disease-lookup/lung-cancer/screening', phone: '1-800-586-4872' }
+  ]
+};
+
+// ── STATE ────────────────────────────────────────────────────────────────────
+
+var state = {
+  character: null,
+  currentMyth: 0,
+  answers: [],
+  streak: 0,
+  maxStreak: 0,
+  score: 0,
+  eligAge: null,
+  eligPack: null,
+  eligQuit: null,
+  eligResult: null,
+  followUpResponse: null,
+  city: null,
+  loc: null
+};
+
+// ── ANALYTICS ────────────────────────────────────────────────────────────────
+
+function trackEvent(event, data) {
+  data = data || {};
+  var payload = Object.assign({
+    event: event,
+    loc: state.loc,
+    city: state.city,
+    character: state.character ? state.character.id : null,
+    ts: Date.now()
+  }, data);
+  console.log('[MythSmasher Analytics]', payload);
+}
+
+// ── ROUTER ───────────────────────────────────────────────────────────────────
+
+function goTo(screenId) {
+  var prev = document.querySelector('.screen.active');
+  if (prev) prev.classList.remove('active');
+  var next = document.getElementById('screen-' + screenId);
+  next.classList.add('active');
+  window.scrollTo(0, 0);
+  var renders = { quiz: renderQuiz, action: renderAction, score: renderScore };
+  if (renders[screenId]) renders[screenId]();
+}
+
+// ── URL PARAMS ───────────────────────────────────────────────────────────────
+
+function parseParams() {
+  var p = new URLSearchParams(window.location.search);
+  state.loc  = p.get('loc')  || 'direct';
+  state.city = (p.get('city') || '').toLowerCase() || null;
+}
+
+// ── SCREEN 2: CHARACTERS ─────────────────────────────────────────────────────
+
+function renderCharacters() {
+  var grid = document.getElementById('character-grid');
+  grid.innerHTML = '';
+  CHARACTERS.forEach(function(char) {
+    var card = document.createElement('div');
+    card.className = 'character-card';
+    card.innerHTML =
+      '<div class="avatar-wrap">' + makeSVG(char.skinTone, char.hairColor, char.accentColor, char.hairStyle) + '</div>' +
+      '<div class="char-info">' +
+        '<div class="char-context">' + char.context + '</div>' +
+        '<div class="char-name">' + char.name + '</div>' +
+        '<div class="char-tagline">' + char.tagline + '</div>' +
+      '</div>' +
+      '<button class="btn-character">Play as ' + char.name + ' \u2192</button>';
+    (function(c) {
+      card.querySelector('.btn-character').addEventListener('click', function() { selectCharacter(c); });
+    })(char);
+    grid.appendChild(card);
+  });
+}
+
+function selectCharacter(char) {
+  state.character = char;
+  state.currentMyth = 0;
+  state.answers = [];
+  state.streak = 0;
+  state.maxStreak = 0;
+  state.score = 0;
+  trackEvent('character_selected', { characterId: char.id });
+  goTo('quiz');
+}
+
+// ── SCREEN 3: QUIZ ───────────────────────────────────────────────────────────
+
+function renderQuiz() {
+  var myth = MYTHS[state.currentMyth];
+  document.getElementById('quiz-avatar').innerHTML =
+    makeSVG(state.character.skinTone, state.character.hairColor, state.character.accentColor, state.character.hairStyle);
+  var pct = (state.currentMyth / MYTHS.length) * 100;
+  var fill = document.getElementById('progress-fill');
+  fill.style.width = pct + '%';
+  fill.style.background = state.character.accentColor;
+  document.getElementById('progress-label').textContent = 'Question ' + (state.currentMyth + 1) + ' of ' + MYTHS.length;
+  var badge = document.getElementById('streak-badge');
+  if (state.streak > 0) {
+    badge.textContent = '\uD83D\uDD25 ' + state.streak + ' streak';
+    badge.classList.remove('zero');
+  } else {
+    badge.textContent = '0 streak';
+    badge.classList.add('zero');
+  }
+  document.getElementById('myth-number').textContent = 'Myth #' + myth.id;
+  document.getElementById('myth-statement').textContent = myth.statement;
+  var btnTrue  = document.getElementById('btn-true');
+  var btnFalse = document.getElementById('btn-false');
+  btnTrue.disabled  = false;
+  btnFalse.disabled = false;
+  btnTrue.className  = 'btn-tf';
+  btnFalse.className = 'btn-tf';
+  var panel = document.getElementById('feedback-panel');
+  panel.classList.add('hidden');
+  panel.className = 'feedback-panel hidden';
+}
+
+function handleAnswer(userAnswer) {
+  var myth    = MYTHS[state.currentMyth];
+  var correct = (userAnswer === myth.answer);
+  state.answers.push({ mythIndex: state.currentMyth, userAnswer: userAnswer, correct: correct });
+  if (correct) {
+    state.score++;
+    state.streak++;
+    if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+  } else {
+    state.streak = 0;
+  }
+  trackEvent('myth_answered', { mythIndex: state.currentMyth, mythId: myth.id, userAnswer: userAnswer, correct: correct, streak: state.streak });
+  var btnTrue  = document.getElementById('btn-true');
+  var btnFalse = document.getElementById('btn-false');
+  btnTrue.disabled  = true;
+  btnFalse.disabled = true;
+  var correctBtn = myth.answer ? btnTrue : btnFalse;
+  var wrongBtn   = myth.answer ? btnFalse : btnTrue;
+  correctBtn.classList.add('correct');
+  if (!correct) wrongBtn.classList.add('incorrect');
+  var badge = document.getElementById('streak-badge');
+  if (state.streak > 0) {
+    badge.textContent = '\uD83D\uDD25 ' + state.streak + ' streak';
+    badge.classList.remove('zero');
+  } else {
+    badge.textContent = '0 streak';
+    badge.classList.add('zero');
+  }
+  var panel = document.getElementById('feedback-panel');
+  document.getElementById('feedback-icon').textContent        = correct ? '\u2705' : '\u274C';
+  document.getElementById('feedback-verdict').textContent     = userAnswer ? myth.verdictIfTrue : myth.verdictIfFalse;
+  document.getElementById('feedback-explanation').textContent = myth.explanation;
+  var isLast = state.currentMyth === MYTHS.length - 1;
+  document.getElementById('btn-next').textContent = isLast ? 'Check My Eligibility \u2192' : 'Next \u2192';
+  panel.className = 'feedback-panel ' + (correct ? 'correct-panel' : 'incorrect-panel');
+  panel.classList.remove('hidden');
+}
+
+function advanceMyth() {
+  state.currentMyth++;
+  if (state.currentMyth >= MYTHS.length) {
+    goTo('eligibility');
+  } else {
+    renderQuiz();
+  }
+}
+
+// ── SCREEN 4: ELIGIBILITY ────────────────────────────────────────────────────
+
+function computeEligibility() {
+  var ageOk  = state.eligAge  === '50-80';
+  var packOk = state.eligPack === 'yes';
+  var quitOk = state.eligQuit === 'yes';
+  if (ageOk && packOk && quitOk) {
+    return { result: 'qualifies',        className: 'qualifies',  headline: '\u2705 You likely qualify for annual lung cancer screening.', detail: 'Based on your answers, you meet the USPSTF 2021 criteria for low-dose CT screening. Talk to your doctor \u2014 this screening is covered by Medicare and most insurance plans with no copay.', scriptKey: 'qualifies' };
+  }
+  if (ageOk && packOk && state.eligQuit === 'no') {
+    return { result: 'borderline',       className: 'borderline', headline: '\uD83C\uDF1F Great news \u2014 quitting was a powerful choice.', detail: 'You quit more than 15 years ago. Your current risk is lower, but it\u2019s still worth discussing your personal risk with your doctor, especially if you have other risk factors.', scriptKey: 'borderline' };
+  }
+  return { result: 'does-not-qualify', className: 'no-qualify', headline: '\u2139\uFE0F You may not qualify for LDCT screening right now.', detail: 'Current USPSTF guidelines focus on those 50\u201380 with 20+ pack-years. But lung cancer can affect anyone. Knowing the facts and talking to your doctor about your personal risk factors is still valuable.', scriptKey: 'general' };
+}
+
+function updateEligDisplay() {
+  if (!state.eligAge || !state.eligPack) return;
+  var quitGroup = document.getElementById('quit-group');
+  if (state.eligPack === 'yes') {
+    quitGroup.classList.remove('hidden');
+    if (!state.eligQuit) return;
+  } else {
+    quitGroup.classList.add('hidden');
+    state.eligQuit = null;
+  }
+  var elig = computeEligibility();
+  state.eligResult = elig.result;
+  var resultDiv = document.getElementById('elig-result');
+  resultDiv.className = 'elig-result ' + elig.className;
+  resultDiv.innerHTML = '<strong>' + elig.headline + '</strong>' + elig.detail;
+  resultDiv.classList.remove('hidden');
+  document.getElementById('btn-elig-continue').classList.remove('hidden');
+  trackEvent('eligibility_computed', { result: elig.result });
+}
+
+// ── SCREEN 5: ACTION ─────────────────────────────────────────────────────────
+
+function renderAction() {
+  var char = state.character;
+  document.getElementById('action-avatar').innerHTML =
+    makeSVG(char.skinTone, char.hairColor, char.accentColor, char.hairStyle);
+  var elig = computeEligibility();
+  document.getElementById('action-headline').textContent =
+    elig ? elig.headline.replace(/^[\u2705\uD83C\uDF1F\u2139\uFE0F]\s*/, '') : 'Your Screening Action Plan';
+  var scriptKey = (state.eligResult && SCRIPTS[state.eligResult]) ? state.eligResult : 'general';
+  document.getElementById('script-box').textContent = SCRIPTS[scriptKey];
+  var resources = CITY_RESOURCES[state.city] || CITY_RESOURCES['default'];
+  var list = document.getElementById('resources-list');
+  list.innerHTML = '';
+  resources.forEach(function(r) {
+    var item = document.createElement('div');
+    item.className = 'resource-item';
+    var links = [];
+    if (r.url)   links.push('<a href="' + r.url + '" target="_blank" rel="noopener" class="resource-link" data-name="' + r.name + '">Website \u2197</a>');
+    if (r.phone) links.push('<a href="tel:' + r.phone.replace(/[^+\d]/g,'') + '" class="resource-link">\uD83D\uDCDE ' + r.phone + '</a>');
+    item.innerHTML = '<div class="resource-name">' + r.name + '</div><div class="resource-links">' + links.join('') + '</div>';
+    list.appendChild(item);
+  });
+  ['fu-yes','fu-notyet','fu-shared'].forEach(function(id) {
+    document.getElementById(id).classList.remove('selected');
+  });
+  document.getElementById('followup-response').classList.add('hidden');
+  document.getElementById('copy-confirm').classList.add('hidden');
+}
+
+function handleCopyScript() {
+  var text    = document.getElementById('script-box').textContent;
+  var confirm = document.getElementById('copy-confirm');
+  function showConfirm() {
+    confirm.classList.remove('hidden');
+    setTimeout(function() { confirm.classList.add('hidden'); }, 2500);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showConfirm).catch(function() { legacyCopy(text); showConfirm(); });
+  } else {
+    legacyCopy(text);
+    showConfirm();
+  }
+  trackEvent('script_copied');
+}
+
+function legacyCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0;';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+function showFollowUpResponse(val) {
+  var msgs = {
+    yes:    '\uD83C\uDF89 Amazing! That conversation could save your life or someone else\u2019s. You\u2019re a real Myth Smasher.',
+    notyet: '\uD83D\uDCAA That\u2019s okay. Save this page and use the script above when you\u2019re ready. You\u2019ve got the tools.',
+    shared: '\uD83D\uDE4C Sharing IS caring. Every person who learns these facts is one step closer to an early diagnosis.'
+  };
+  var div = document.getElementById('followup-response');
+  div.textContent = msgs[val] || '';
+  div.classList.remove('hidden');
+}
+
+// ── SCREEN 6: SCORE ──────────────────────────────────────────────────────────
+
+function renderScore() {
+  var char = state.character;
+  document.getElementById('score-avatar').innerHTML =
+    makeSVG(char.skinTone, char.hairColor, char.accentColor, char.hairStyle);
+  document.getElementById('score-number').textContent = state.score;
+  var labels = [
+    { min: 6, label: 'Perfect Myth Smasher! \uD83C\uDFC6', msg: 'You got every one. You\u2019re the most informed person in the room \u2014 share that knowledge.' },
+    { min: 4, label: 'Myth Smasher! \uD83D\uDD25',          msg: 'Great work. Most people miss at least two. Share this and see how your friends do.' },
+    { min: 2, label: 'Getting There \uD83D\uDCA1',          msg: 'You caught some tricky ones. The explanations are worth sharing \u2014 they might surprise your friends.' },
+    { min: 0, label: 'Myth Newbie \uD83C\uDF31',            msg: 'Don\u2019t worry \u2014 that\u2019s exactly why this app exists. You know more now than when you started.' }
+  ];
+  var entry = labels.find(function(l) { return state.score >= l.min; });
+  document.getElementById('score-label').textContent = entry.label;
+  document.getElementById('score-msg').textContent   = entry.msg;
+}
+
+function buildShareMessage() {
+  var char   = state.character;
+  var base   = window.location.origin + window.location.pathname;
+  var params = state.city ? ('?city=' + state.city) : '';
+  return 'I just scored ' + state.score + '/6 as ' + char.name + ' on MythSmasher \u2014 a lung cancer screening quiz. Most people get 3 or fewer. Can you beat me? ' + base + params;
+}
+
+function handleShareSMS() {
+  trackEvent('share_sms', { score: state.score });
+  window.location.href = 'sms:?body=' + encodeURIComponent(buildShareMessage());
+}
+
+function handleShareCopy() {
+  var msg     = buildShareMessage();
+  var confirm = document.getElementById('share-copy-confirm');
+  function showConfirm() {
+    confirm.classList.remove('hidden');
+    setTimeout(function() { confirm.classList.add('hidden'); }, 2500);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(showConfirm).catch(function() { legacyCopy(msg); showConfirm(); });
+  } else {
+    legacyCopy(msg);
+    showConfirm();
+  }
+  trackEvent('share_copy', { score: state.score });
+}
+
+function handleRestart() {
+  state.character = null;
+  state.currentMyth = 0;
+  state.answers = [];
+  state.streak = 0;
+  state.maxStreak = 0;
+  state.score = 0;
+  state.eligAge = null;
+  state.eligPack = null;
+  state.eligQuit = null;
+  state.eligResult = null;
+  state.followUpResponse = null;
+  document.querySelectorAll('.btn-option').forEach(function(b) { b.classList.remove('selected'); });
+  document.getElementById('quit-group').classList.add('hidden');
+  document.getElementById('elig-result').classList.add('hidden');
+  document.getElementById('btn-elig-continue').classList.add('hidden');
+  goTo('landing');
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+
+function init() {
+  parseParams();
+  renderCharacters();
+
+  document.getElementById('btn-start').addEventListener('click', function() {
+    trackEvent('session_start');
+    goTo('character');
+  });
+
+  document.getElementById('btn-true').addEventListener('click',  function() { handleAnswer(true);  });
+  document.getElementById('btn-false').addEventListener('click', function() { handleAnswer(false); });
+  document.getElementById('btn-next').addEventListener('click',  advanceMyth);
+
+  document.getElementById('screen-eligibility').addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.btn-option') : null;
+    if (!btn || !btn.classList.contains('btn-option')) return;
+    var field = btn.getAttribute('data-field');
+    var val   = btn.getAttribute('data-val');
+    var parent = btn.parentNode;
+    parent.querySelectorAll('.btn-option').forEach(function(b) { b.classList.remove('selected'); });
+    btn.classList.add('selected');
+    if (field === 'age')  state.eligAge  = val;
+    if (field === 'pack') state.eligPack = val;
+    if (field === 'quit') state.eligQuit = val;
+    updateEligDisplay();
+  });
+
+  document.getElementById('btn-elig-continue').addEventListener('click', function() {
+    var elig = computeEligibility();
+    state.eligResult = elig.result;
+    trackEvent('eligibility_completed', { result: elig.result });
+    goTo('action');
+  });
+  document.getElementById('btn-elig-skip').addEventListener('click', function() {
+    state.eligResult = 'general';
+    trackEvent('eligibility_skipped');
+    goTo('action');
+  });
+
+  document.getElementById('btn-copy-script').addEventListener('click', handleCopyScript);
+  document.getElementById('btn-hotline').addEventListener('click', function() { trackEvent('hotline_clicked'); });
+  document.getElementById('resources-list').addEventListener('click', function(e) {
+    var link = e.target.closest ? e.target.closest('.resource-link[data-name]') : null;
+    if (link) trackEvent('locator_clicked', { resourceName: link.getAttribute('data-name') });
+  });
+
+  ['fu-yes','fu-notyet','fu-shared'].forEach(function(id) {
+    document.getElementById(id).addEventListener('click', function() {
+      var val = this.getAttribute('data-val');
+      state.followUpResponse = val;
+      document.querySelectorAll('.btn-followup').forEach(function(b) { b.classList.remove('selected'); });
+      this.classList.add('selected');
+      trackEvent('followup_response', { response: val });
+      showFollowUpResponse(val);
+    });
+  });
+
+  document.getElementById('btn-action-done').addEventListener('click', function() { goTo('score'); });
+  document.getElementById('btn-share-sms').addEventListener('click',  handleShareSMS);
+  document.getElementById('btn-share-copy').addEventListener('click', handleShareCopy);
+  document.getElementById('btn-restart').addEventListener('click',    handleRestart);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
 </body>
 </html>
